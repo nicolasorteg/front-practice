@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejercicio 3 - Países</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; }
+  h2 { margin-top: 30px; }
+  input { padding: 8px; width: 250px; }
+  #aviso { color: red; display: none; }
+  #sugerencias div { padding: 6px; border: 1px solid #ddd; border-top: none; width: 250px; cursor: pointer; background: #fff; }
+  #sugerencias div:hover { background: #e9e9e9; }
+  table { border-collapse: collapse; width: 300px; margin-top: 10px; }
+  th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+  th { background: #f1f1f1; }
+  ul { list-style: none; padding: 0; width: 300px; }
+  li { border: 1px solid #ddd; padding: 8px; margin-top: -1px; }
+</style>
+</head>
+<body>
+
+<h1>Países</h1>
+
+<h2>a) Autocompletar + Caps Lock</h2>
+<input type="text" id="pais" placeholder="Escribe un país..." autocomplete="off">
+<p id="aviso">⚠ Tienes el Bloq Mayús activado</p>
+<div id="sugerencias"></div>
+
+<h2>b) Tabla con filtro</h2>
+<input type="text" id="filtroTabla" placeholder="Filtrar tabla...">
+<table id="tabla">
+  <thead><tr><th>País</th></tr></thead>
+  <tbody></tbody>
+</table>
+
+<h2>c) Lista con filtro</h2>
+<input type="text" id="filtroLista" placeholder="Filtrar lista...">
+<ul id="lista"></ul>
+
+<script>
+  const paises = [
+    "Alemania", "Argentina", "Australia", "Austria", "Bélgica", "Bolivia", "Brasil",
+    "Canadá", "Chile", "China", "Colombia", "Cuba", "Dinamarca", "Ecuador", "Egipto",
+    "España", "Estados Unidos", "Finlandia", "Francia", "Grecia", "India", "Irlanda",
+    "Italia", "Japón", "México", "Noruega", "Países Bajos", "Perú", "Portugal",
+    "Reino Unido", "Suecia", "Suiza", "Uruguay", "Venezuela"
+  ];
+
+  // ---------- a) Autocompletar y Caps Lock ----------
+  const inputPais = document.getElementById("pais");
+  const sugerencias = document.getElementById("sugerencias");
+  const aviso = document.getElementById("aviso");
+
+  inputPais.addEventListener("input", function () {
+    sugerencias.innerHTML = "";
+    const texto = inputPais.value.toLowerCase();
+    if (texto === "") return;
+
+    paises.forEach(function (p) {
+      if (p.toLowerCase().startsWith(texto)) {
+        const div = document.createElement("div");
+        div.textContent = p;
+        div.addEventListener("click", function () {
+          inputPais.value = p;
+          sugerencias.innerHTML = "";
+        });
+        sugerencias.appendChild(div);
+      }
+    });
+  });
+
+  // Detect Caps Lock
+  inputPais.addEventListener("keyup", function (e) {
+    aviso.style.display = e.getModifierState("CapsLock") ? "block" : "none";
+  });
+
+  // ---------- b) Tabla ----------
+  const tbody = document.querySelector("#tabla tbody");
+  paises.forEach(function (p) {
+    const fila = document.createElement("tr");
+    fila.innerHTML = "<td>" + p + "</td>";
+    tbody.appendChild(fila);
+  });
+
+  // Filter Table
+  document.getElementById("filtroTabla").addEventListener("keyup", function () {
+    const texto = this.value.toLowerCase();
+    const filas = tbody.getElementsByTagName("tr");
+    for (let i = 0; i < filas.length; i++) {
+      const celda = filas[i].getElementsByTagName("td")[0].textContent.toLowerCase();
+      filas[i].style.display = celda.includes(texto) ? "" : "none";
+    }
+  });
+
+  // ---------- c) Lista ----------
+  const lista = document.getElementById("lista");
+  paises.forEach(function (p) {
+    const li = document.createElement("li");
+    li.textContent = p;
+    lista.appendChild(li);
+  });
+
+  // Filter List
+  document.getElementById("filtroLista").addEventListener("keyup", function () {
+    const texto = this.value.toLowerCase();
+    const items = lista.getElementsByTagName("li");
+    for (let i = 0; i < items.length; i++) {
+      items[i].style.display = items[i].textContent.toLowerCase().includes(texto) ? "" : "none";
+    }
+  });
+</script>
+</body>
+</html>

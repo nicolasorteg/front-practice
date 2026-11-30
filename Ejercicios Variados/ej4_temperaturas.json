@@ -1,0 +1,10 @@
+[
+  { "hora": "00:00", "temperatura": 8 },
+  { "hora": "03:00", "temperatura": 6 },
+  { "hora": "06:00", "temperatura": 5 },
+  { "hora": "09:00", "temperatura": 11 },
+  { "hora": "12:00", "temperatura": 17 },
+  { "hora": "15:00", "temperatura": 21 },
+  { "hora": "18:00", "temperatura": 16 },
+  { "hora": "21:00", "temperatura": 10 }
+]

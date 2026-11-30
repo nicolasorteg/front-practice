@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ejercicio 4c - GeoChart provincias</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; }
+  #mapa { width: 700px; height: 500px; }
+  table { border-collapse: collapse; margin-top: 20px; }
+  th, td { border: 1px solid #ccc; padding: 6px 12px; text-align: left; }
+  th { background: #eee; }
+</style>
+<script src="https://www.gstatic.com/charts/loader.js"></script>
+</head>
+<body>
+<h1>Temperatura por provincia</h1>
+<p>
+  <b style="color:#2f6fe0">0-10 azul</b> |
+  <b style="color:#c9b400">11-20 amarillo</b> |
+  <b style="color:#f2994a">21-30 naranja</b> |
+  <b style="color:#e8452c">&gt;30 rojo</b>
+</p>
+
+<div id="mapa"></div>
+
+<table id="tabla">
+  <thead><tr><th>Provincia</th><th>Temperatura (°C)</th></tr></thead>
+  <tbody></tbody>
+</table>
+
+<script>
+  google.charts.load("current", { packages: ["geochart"] });
+  google.charts.setOnLoadCallback(cargar);
+
+  // Color según el tramo (para la tabla)
+  function color(t) {
+    if (t <= 10) return "#2f6fe0";
+    if (t <= 20) return "#f7e463";
+    if (t <= 30) return "#f2994a";
+    return "#e8452c";
+  }
+
+  function cargar() {
+    fetch("ej4_provincias.json")
+      .then(r => r.json())
+      .then(lista => {
+        dibujarMapa(lista);
+        rellenarTabla(lista);
+      });
+  }
+
+  function dibujarMapa(lista) {
+    // Cada fila: {v: código ISO, f: nombre que se ve al pasar el ratón}, temperatura
+    const filas = [["Provincia", "Temperatura (°C)"]];
+    lista.forEach(function (p) {
+      filas.push([{ v: p.codigo, f: p.provincia }, p.temperatura]);
+    });
+    const datos = google.visualization.arrayToDataTable(filas);
+
+    const opciones = {
+      region: "ES",
+      resolution: "provinces",
+      // Valores repetidos para que los colores sean por tramos y no un degradado
+      colorAxis: {
+        values: [0, 10, 11, 20, 21, 30, 31, 40],
+        colors: ["#2f6fe0", "#2f6fe0", "#f7e463", "#f7e463", "#f2994a", "#f2994a", "#e8452c", "#e8452c"]
+      },
+      legend: "none"
+    };
+
+    new google.visualization.GeoChart(document.getElementById("mapa")).draw(datos, opciones);
+  }
+
+  function rellenarTabla(lista) {
+    const tbody = document.querySelector("#tabla tbody");
+    lista.forEach(function (p) {
+      const fila = document.createElement("tr");
+      fila.innerHTML = "<td>" + p.provincia + "</td>" +
+        "<td style='background:" + color(p.temperatura) + "'>" + p.temperatura + "</td>";
+      tbody.appendChild(fila);
+    });
+  }
+</script>
+</body>
+</html>

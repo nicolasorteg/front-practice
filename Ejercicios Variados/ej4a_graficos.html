@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ejercicio 4a - Google Charts</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; }
+  .grafico { width: 500px; height: 300px; display: inline-block; margin: 10px; }
+</style>
+<script src="https://www.gstatic.com/charts/loader.js"></script>
+</head>
+<body>
+<h1>Temperatura a lo largo del día (datos en el código)</h1>
+
+<div id="linea" class="grafico"></div>
+<div id="columnas" class="grafico"></div>
+<div id="barras" class="grafico"></div>
+<div id="area" class="grafico"></div>
+<div id="tarta" class="grafico"></div>
+
+<script>
+  google.charts.load("current", { packages: ["corechart"] });
+  google.charts.setOnLoadCallback(dibujar);
+
+  function dibujar() {
+    // Datos: palabra (hora), valor (temperatura)
+    const datos = google.visualization.arrayToDataTable([
+      ["Hora", "Temperatura (°C)"],
+      ["00:00", 8],
+      ["03:00", 6],
+      ["06:00", 5],
+      ["09:00", 11],
+      ["12:00", 17],
+      ["15:00", 21],
+      ["18:00", 16],
+      ["21:00", 10]
+    ]);
+
+    const opciones = { title: "Temperatura por hora" };
+
+    new google.visualization.LineChart(document.getElementById("linea")).draw(datos, { title: "Línea" });
+    new google.visualization.ColumnChart(document.getElementById("columnas")).draw(datos, { title: "Columnas" });
+    new google.visualization.BarChart(document.getElementById("barras")).draw(datos, { title: "Barras" });
+    new google.visualization.AreaChart(document.getElementById("area")).draw(datos, { title: "Área" });
+    new google.visualization.PieChart(document.getElementById("tarta")).draw(datos, { title: "Tarta" });
+  }
+</script>
+</body>
+</html>

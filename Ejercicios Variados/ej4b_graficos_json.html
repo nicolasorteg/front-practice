@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ejercicio 4b - Google Charts desde JSON</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; }
+  .grafico { width: 500px; height: 300px; display: inline-block; margin: 10px; }
+</style>
+<script src="https://www.gstatic.com/charts/loader.js"></script>
+</head>
+<body>
+<h1>Temperatura a lo largo del día (datos desde JSON)</h1>
+
+<div id="linea" class="grafico"></div>
+<div id="columnas" class="grafico"></div>
+<div id="tarta" class="grafico"></div>
+
+<script>
+  google.charts.load("current", { packages: ["corechart"] });
+  google.charts.setOnLoadCallback(cargarDatos);
+
+  function cargarDatos() {
+    fetch("ej4_temperaturas.json")
+      .then(r => r.json())
+      .then(lista => dibujar(lista));
+  }
+
+  function dibujar(lista) {
+    // Convertimos el JSON en el formato que pide Google Charts
+    const filas = [["Hora", "Temperatura (°C)"]];
+    lista.forEach(function (d) {
+      filas.push([d.hora, d.temperatura]);
+    });
+    const datos = google.visualization.arrayToDataTable(filas);
+
+    new google.visualization.LineChart(document.getElementById("linea")).draw(datos, { title: "Línea" });
+    new google.visualization.ColumnChart(document.getElementById("columnas")).draw(datos, { title: "Columnas" });
+    new google.visualization.PieChart(document.getElementById("tarta")).draw(datos, { title: "Tarta" });
+  }
+</script>
+</body>
+</html>

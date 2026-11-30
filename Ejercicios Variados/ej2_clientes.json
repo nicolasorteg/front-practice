@@ -1,0 +1,20 @@
+{
+  "600111222": {
+    "nombre": "Ana García",
+    "direccion": "Calle Mayor 12, Madrid",
+    "email": "ana@correo.com",
+    "saldo": 150.50
+  },
+  "611222333": {
+    "nombre": "Luis Pérez",
+    "direccion": "Avenida del Puerto 45, Valencia",
+    "email": "luis@correo.com",
+    "saldo": -20.00
+  },
+  "622333444": {
+    "nombre": "Marta López",
+    "direccion": "Plaza del Sol 3, Sevilla",
+    "email": "marta@correo.com",
+    "saldo": 980.75
+  }
+}

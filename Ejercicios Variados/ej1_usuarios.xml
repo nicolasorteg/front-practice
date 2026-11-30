@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<usuarios>
+  <usuario>
+    <nombre>Ana</nombre>
+    <email>ana@correo.com</email>
+    <password>Ana12345</password>
+  </usuario>
+  <usuario>
+    <nombre>Luis</nombre>
+    <email>luis@correo.com</email>
+    <password>Luis2024x</password>
+  </usuario>
+  <usuario>
+    <nombre>Marta</nombre>
+    <email>marta@correo.com</email>
+    <password>Marta9876</password>
+  </usuario>
+</usuarios>

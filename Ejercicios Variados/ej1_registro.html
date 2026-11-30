@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejercicio 1 - Registro</title>
+<!-- Iconos Font Awesome (como en el ejemplo "Form with Icons" de W3Schools) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+  body { font-family: Arial, sans-serif; background: #f2f2f2; }
+  form { max-width: 400px; margin: 30px auto; background: white; padding: 20px; border-radius: 6px; }
+  .input-container { display: flex; width: 100%; margin-bottom: 12px; }
+  .icon { padding: 10px; background: dodgerblue; color: white; min-width: 45px; text-align: center; }
+  .input-field { width: 100%; padding: 10px; outline: none; border: 1px solid #ccc; }
+  .input-field:focus { border: 2px solid dodgerblue; }
+  button { background: dodgerblue; color: white; padding: 12px; border: none; width: 100%; cursor: pointer; margin-top: 10px; }
+  #msgEmail, #resultado { font-weight: bold; }
+  /* Mensaje de validación del password (W3Schools) */
+  #message { display: none; background: #f1f1f1; padding: 10px; margin-top: 10px; }
+  #message p { margin: 4px 0; font-size: 14px; }
+  .valid { color: green; }
+  .valid:before { content: "✔ "; }
+  .invalid { color: red; }
+  .invalid:before { content: "✖ "; }
+</style>
+</head>
+<body>
+
+<form id="formulario">
+  <h2>Registro / Acceso</h2>
+
+  <div class="input-container">
+    <i class="fa fa-envelope icon"></i>
+    <input class="input-field" type="text" placeholder="Email" id="email">
+  </div>
+  <p id="msgEmail"></p>
+
+  <div class="input-container">
+    <i class="fa fa-key icon"></i>
+    <input class="input-field" type="password" placeholder="Password" id="psw">
+  </div>
+
+  <div class="input-container" id="contRepetir">
+    <i class="fa fa-key icon"></i>
+    <input class="input-field" type="password" placeholder="Repetir password" id="psw2">
+  </div>
+
+  <!-- Toggle Password Visibility -->
+  <label><input type="checkbox" id="verPsw"> Mostrar password</label>
+
+  <div id="message">
+    <h4>El password debe tener:</h4>
+    <p id="letter" class="invalid">Una letra <b>minúscula</b></p>
+    <p id="capital" class="invalid">Una letra <b>MAYÚSCULA</b></p>
+    <p id="number" class="invalid">Un <b>número</b></p>
+    <p id="length" class="invalid">Mínimo <b>8 caracteres</b></p>
+  </div>
+
+  <button type="submit">Enviar</button>
+  <p id="resultado"></p>
+</form>
+
+<script>
+  const email = document.getElementById("email");
+  const psw = document.getElementById("psw");
+  const psw2 = document.getElementById("psw2");
+  const contRepetir = document.getElementById("contRepetir");
+  const msgEmail = document.getElementById("msgEmail");
+  const message = document.getElementById("message");
+  const resultado = document.getElementById("resultado");
+
+  let usuarios = [];       // aquí guardamos los usuarios leídos del XML
+  let usuarioActual = null; // usuario encontrado (o null si el email no existe)
+
+  // 1) Cargar y leer el XML
+  fetch("ej1_usuarios.xml")
+    .then(r => r.text())
+    .then(texto => {
+      const xml = new DOMParser().parseFromString(texto, "text/xml");
+      const nodos = xml.getElementsByTagName("usuario");
+      for (let i = 0; i < nodos.length; i++) {
+        usuarios.push({
+          email: nodos[i].getElementsByTagName("email")[0].textContent,
+          password: nodos[i].getElementsByTagName("password")[0].textContent
+        });
+      }
+    })
+    .catch(() => msgEmail.textContent = "No se pudo leer el XML (abre la página con Live Server)");
+
+  // 2) Al salir del campo email, comprobar si existe
+  email.addEventListener("change", function () {
+    usuarioActual = usuarios.find(u => u.email === email.value.trim());
+    if (usuarioActual) {
+      msgEmail.style.color = "green";
+      msgEmail.textContent = "El email existe: introduce tu password";
+      contRepetir.style.display = "none";   // no hace falta repetir
+    } else {
+      msgEmail.style.color = "orange";
+      msgEmail.textContent = "El email no existe: se creará un usuario nuevo";
+      contRepetir.style.display = "flex";
+    }
+  });
+
+  // 3) Mostrar / ocultar password
+  document.getElementById("verPsw").addEventListener("click", function () {
+    const tipo = this.checked ? "text" : "password";
+    psw.type = tipo;
+    psw2.type = tipo;
+  });
+
+  // 4) Validación del password mientras se escribe
+  const letter = document.getElementById("letter");
+  const capital = document.getElementById("capital");
+  const number = document.getElementById("number");
+  const length = document.getElementById("length");
+
+  psw.addEventListener("focus", () => {
+    if (!usuarioActual) message.style.display = "block";
+  });
+  psw.addEventListener("blur", () => message.style.display = "none");
+
+  function marcar(elemento, ok) {
+    elemento.className = ok ? "valid" : "invalid";
+  }
+
+  function passwordValido(p) {
+    return /[a-z]/.test(p) && /[A-Z]/.test(p) && /[0-9]/.test(p) && p.length >= 8;
+  }
+
+  psw.addEventListener("keyup", function () {
+    marcar(letter, /[a-z]/.test(psw.value));
+    marcar(capital, /[A-Z]/.test(psw.value));
+    marcar(number, /[0-9]/.test(psw.value));
+    marcar(length, psw.value.length >= 8);
+  });
+
+  // 5) Enviar
+  document.getElementById("formulario").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (email.value.trim() === "") {
+      resultado.style.color = "red";
+      resultado.textContent = "Escribe un email";
+      return;
+    }
+    // Por si no se disparó el evento change
+    usuarioActual = usuarios.find(u => u.email === email.value.trim());
+
+    if (usuarioActual) {
+      // Usuario existente: comprobar password
+      if (psw.value === usuarioActual.password) {
+        resultado.style.color = "green";
+        resultado.textContent = "Password correcto. ¡Bienvenido!";
+      } else {
+        resultado.style.color = "red";
+        resultado.textContent = "Password incorrecto";
+      }
+    } else {
+      // Usuario nuevo: validar password y repetición
+      if (!passwordValido(psw.value)) {
+        resultado.style.color = "red";
+        resultado.textContent = "El password no cumple los requisitos";
+      } else if (psw.value !== psw2.value) {
+        resultado.style.color = "red";
+        resultado.textContent = "Los passwords no coinciden";
+      } else {
+        resultado.style.color = "green";
+        resultado.textContent = "Registro correcto (guardarlo en el XML requeriría un servidor)";
+      }
+    }
+  });
+</script>
+</body>
+</html>

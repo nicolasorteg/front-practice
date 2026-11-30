@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ejercicio 4d - Mapa con marcadores</title>
+<!-- Leaflet: alternativa gratuita a Google Maps (no necesita API key) -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; }
+  #mapa { height: 550px; width: 800px; }
+  /* Círculo con la temperatura dentro */
+  .marcador {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 2px solid #333; text-align: center; line-height: 30px;
+    font-weight: bold; font-size: 13px;
+  }
+</style>
+</head>
+<body>
+<h1>Mapa con marcadores</h1>
+<div id="mapa"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  const mapa = L.map("mapa").setView([40.0, -3.7], 6);
+
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "© OpenStreetMap"
+  }).addTo(mapa);
+
+  function color(t) {
+    if (t <= 10) return "#2f6fe0";
+    if (t <= 20) return "#f7e463";
+    if (t <= 30) return "#f2994a";
+    return "#e8452c";
+  }
+
+  fetch("ej4_provincias.json")
+    .then(r => r.json())
+    .then(lista => {
+      lista.forEach(function (p) {
+        const icono = L.divIcon({
+          className: "",
+          html: "<div class='marcador' style='background:" + color(p.temperatura) + "'>" + p.temperatura + "</div>",
+          iconSize: [34, 34]
+        });
+        L.marker([p.lat, p.lng], { icon: icono })
+          .addTo(mapa)
+          .bindPopup("<b>" + p.provincia + "</b><br>" + p.temperatura + " °C");
+      });
+    });
+</script>
+</body>
+</html>
