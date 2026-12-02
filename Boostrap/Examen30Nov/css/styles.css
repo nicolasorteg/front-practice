@@ -1,0 +1,92 @@
+.barra-header {
+  background-color: #2a42e1;
+  width: 100%;
+}
+
+.titulo-header {
+  color: #ffff94;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.error {
+  display: none;
+  color: #ff1900;
+  font-size: 82%;
+  margin-top: 4px;
+}
+
+.error.visible {
+  display: block;
+}
+
+/* Error: rojo suave */
+.campo-error {
+  border-color: #ff1900;
+  background-color: #fdf0ef;
+}
+
+/* Válido: verde suave (usado en el grupo de sexo) */
+.campo-valido {
+  border-color: #2ecc71;
+  background-color: #f0fbf3;
+}
+
+.caja,
+.cajaList1 {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 95%;
+  font-family: inherit;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cajaList {
+  width: 100%;
+  padding: 8px;
+  font-size: 95%;
+  font-family: inherit;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fff;
+  height: 110px;
+}
+
+.noCaja {
+  padding: 8px 0;
+}
+
+
+ #btnBorrar {
+    background-color: #ff1c03;
+}
+
+#btnTicket {
+    background-color: #2a42e1;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: #2a42e1;
+    color: white;
+    padding: 10px;
+    text-align: center;
+}
+
+td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+th:first-child, td:first-child {
+    text-align: left;
+}

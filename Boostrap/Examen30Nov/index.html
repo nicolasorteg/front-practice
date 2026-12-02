@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 13 Formulario Normalizado</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <header class="barra-header shadow-sm">
+        <div class="container-fluid d-flex align-items-center px-3 py-3">
+            <h1 class="titulo-header flex-grow-1 m-0">🏍️ MOTOEXPRESS &middot; ORDEN DE REPARACIÓN</h1>
+        </div>
+    </header>
+
+     <main class="container my-5">
+        <div class="card shadow border-0 rounded-4 p-4 p-md-5 bg-white">
+            <form id="formulario">
+                <h4 class="text-primary mb-4">Datos del Cliente</h4>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <label class="linea">Nombre <span class="text-danger">*</span></label>
+                        <input class="caja" id="nombre" type="text" placeholder="Nombre" maxlength="40">
+                        <p class="error" id="errorNombre">Nombre obligatorio, entre 1 y 40 caracteres</p>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="linea">Apellidos <span class="text-danger">*</span></label>
+                        <input class="caja" id="apellidos" type="text" placeholder="Apellidos" maxlength="60">
+                        <p class="error" id="errorApellidos">Apellidos obligatorio, entre 1 y 60 caracteres</p>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="linea">NIF / NIE <span class="text-danger">*</span></label>
+                        <input class="caja" id="numDocumento" type="text" placeholder="Nº Documento" maxlength="9">
+                        <p class="error" id="errorDocumento">NIF/NIE con formato válido obligatorio</p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="linea">Email</label>
+                        <input class="caja" type="text" id="email" placeholder="Email">
+                        <p class="error" id="errorEmail">Correo con formato válido obligatorio</p> 
+                    </div>
+                    <div class="col-md-4">
+                        <label class="linea">Teléfono</label>
+                        <input class="caja" id="telefono" type="text" placeholder="Teléfono" maxlength="9">
+                        <p class="error" id="errorTelefono">Teléfono de 9 dígitos, debe empezar por 6, 7, 8 o 9</p>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="linea">IBAN <span class="text-danger">*</span></label>
+                        <input class="caja" id="numIban" type="text" placeholder="IBAN" maxlength="30">
+                        <p class="error" id="errorIban">IBAN con formato válido obligatorio</p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="linea">Direccion <span class="text-danger">*</span></label>
+                        <input class="caja" id="direccionCompleta" type="text" placeholder="Direccion" maxlength="80">
+                        <p class="error" id="errorDireccionCompleta">Dirección obligatoria, entre 8 y 80 caracteres</p>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="linea">CP <span class="text-danger">*</span></label>
+                        <input class="caja" id="codigoPostal" type="text" placeholder="CP" maxlength="5">
+                        <p class="error" id="errorCP">Código postal erróneo, 5 dígitos entre 01001 y 52006</p>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="linea">Provincia</label>
+                        <select class="cajaList1" id="provincias">
+                        <option value="selecciona" selected>Seleccione aquí</option>
+                        </select>
+                    </div>
+
+                    
+                </div>
+                
+                <h4 class="text-primary mb-4">Datos de la Moto</h4>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-3">
+                        <label class="linea">Tipo</label>
+                        <select class="cajaList1" id="tipos">
+                        <option value="selecciona" selected>Seleccione aquí</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="linea">Marca</label>
+                        <select class="cajaList1" id="marcas">
+                        <option value="selecciona" selected>Seleccione aquí</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="linea">Modelo</label>
+                        <select class="cajaList1" id="modelos">
+                            <option value="selecciona" selected>Seleccione aquí</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="linea">Matrícula <span class="text-danger">*</span></label>
+                        <input class="caja" id="matricula" type="text" placeholder="Matrícula" maxlength="9">
+                        <p class="error" id="errorMatricula">Matricula con formato válido obligatorio</p>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="linea">Kilómetros <span class="text-danger">*</span></label>
+                        <input class="caja" id="kilometros" type="text" placeholder="KM" maxlength="6">
+                        <p class="error" id="errorKilometros">Kilómetros con formato válido obligatorio</p>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="linea">Fecha de recogida <span class="text-danger">*</span></label>
+                        <input type="date" class="form-control" id="fecha" name="fecha" required data-nombre="Fecha deseada">
+                        <p class="error" id="errorFecha">Fecha de recogida obligatoria</p>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="checkbox" id="urgencia">
+                        <label class="linea"> Reparación Urgente</label>
+                    </div>
+                </div>
+
+                <h4 class="text-primary mb-4">Líneas de la orden</h4>
+                <div class="row g-3 mb-3">
+                     <div class="col-md-4">
+                        <label for="producto">Producto</label>
+                        <select id="producto"></select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="precio">Precio</label>
+                        <select id="precio" disabled></select>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="cantidad">Cantidad</label>
+                        <input type="number" id="cantidad" value="1" min="1">
+                    </div>
+                    <strong id="totalLinea">Total: 0.00 €</strong>
+                </div>
+
+                <button id="btnAnadir" disabled>Añadir</button>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concepto</th>
+                            <th>Cantidad</th>
+                            <th>Precio (*)</th>
+                            <th>Subtotal</th>
+                            <th>Borrar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lineas"></tbody>
+                </table>
+
+                <div class="pie"></div>
+                    <div>
+                        <button id="btnBorrar">Borrar seleccionadas</button>                        
+                    </div>
+                </div>
+                
+                <br><br>
+                <div class="row g-3 mb-3">
+                     <div class="col-md-6">
+                        <label class="linea">Descuento</label>
+                        <input class="caja" id="descuento" type="text" placeholder="Código de descuento" maxlength="30">
+                        <p class="error" id="errorIban">Descuento no encontrado</p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <h4 id="baseBruta">Base bruta: 0.00 €</h3>
+                        <h4 id="descuentoCalculo">Descuento</h3>
+                        <h4 id="iva">IVA: 21%</h3>
+                        <h4 id="totalPedido">Pendiente de pago: 0.00 €</h3>
+                    </div>
+                </div>
+
+
+                
+                <br><button class="btn btn-primary" type="submit">Enviar</button>
+
+
+
+            </form>
+        </div>
+     </main>
+
+    <script src="js/validar.js"></script>
+    <script src="js/tabla.js"></script>
+    <script>
+
+        const provinciasEspana = [
+          "Álava", "Albacete", "Alicante", "Almería", "Asturias", "Ávila", "Badajoz", "Barcelona", "Burgos", "Cáceres", "Cádiz", "Cantabria", "Castellón", "Ceuta", "Ciudad Real", "Córdoba", "Cuenca", "Gerona", "Granada", "Guadalajara", "Guipúzcoa", "Huelva", "Huesca", "Islas Baleares", "Jaén", "La Coruña", "La Rioja", "Las Palmas", "León", "Lérida", "Lugo", "Madrid", "Málaga", "Melilla", "Murcia", "Navarra", "Orense", "Palencia", "Pontevedra", "Salamanca", "Santa Cruz de Tenerife", "Segovia", "Sevilla", "Soria", "Tarragona", "Teruel", "Toledo", "Valencia", "Valladolid", "Vizcaya", "Zamora", "Zaragoza"
+        ];
+
+        const selectProvincias = document.getElementById('provincias');
+
+        provinciasEspana.forEach(provincia => {
+            const option = document.createElement('option');
+            option.value = provincia; 
+            option.text = provincia;  
+            selectProvincias.appendChild(option);
+        });
+
+        const tiposMoto = [
+          "Scooter", "Naked", "Trail", "Custom"
+        ];
+
+        const selectTipo = document.getElementById('tipos');
+
+        tiposMoto.forEach(tipo => {
+            const option = document.createElement('option');
+            option.value = tipo; 
+            option.text = tipo;  
+            selectTipo.appendChild(option);
+        });
+
+        const marcaMoto = [
+          "Honda", "Yamaha", "Kawasaki", "BMW"
+        ];
+
+        const selectMarca = document.getElementById('marcas');
+
+        marcaMoto.forEach(marca => {
+            const option = document.createElement('option');
+            option.value = marca; 
+            option.text = marca;  
+            selectMarca.appendChild(option);
+        });
+
+        const modelosMoto = [
+          "PCX 125", "SH 150", "NMAX 125", "XMAX 125", 
+          "Z650", "Z900", "MT-07", "MT-09", "G 310 GS",
+          "F 850 GS", "Iron 883", "Street Bob"
+        ];
+
+        const selectModelo = document.getElementById('modelos');
+
+        modelosMoto.forEach(modelo => {
+            const option = document.createElement('option');
+            option.value = modelo; 
+            option.text = modelo;  
+            selectModelo.appendChild(option);
+        });
+
+        const nombre = document.getElementById("nombre");
+        const apellidos = document.getElementById("apellidos");
+        const numDocumento = document.getElementById("numDocumento");
+        const email = document.getElementById("email");
+        const telefono = document.getElementById("telefono");
+        const iban = document.getElementById("numIban");
+        const direccionCompleta = document.getElementById("direccionCompleta");
+        const codigoPostal = document.getElementById("codigoPostal");
+        const provincia = document.getElementById("provincias");
+        const matricula = document.getElementById("matricula");
+        const kilometros = document.getElementById("kilometros");
+        const urgencia = document.getElementById("urgencia");
+
+
+        // funcion generica para marcos un campo valido/invalido
+        function marcarError(campo, esValido, mensajeError) {
+            campo.classList.toggle("campo-error", !esValido);
+            if (mensajeError) mensajeError.classList.toggle("visible", !esValido);
+            return esValido;
+        }
+
+        // comprobaciones campos
+        function comprobarNombre() {
+            return marcarError(nombre, validarLongitud(nombre.value, 1, 40), document.getElementById("errorNombre"));
+        }
+        function comprobarApellidos() {
+            return marcarError(apellidos, validarLongitud(apellidos.value, 1, 60), document.getElementById("errorApellidos"));
+        }
+        function comprobarDocumento() {
+            return marcarError(numDocumento, validarDni(numDocumento.value), document.getElementById("errorDocumento"));
+        }
+        function comprobarEmail() {
+            return marcarError(email, validarLongitud(email.value, 6, 50), document.getElementById("errorEmail"));
+        }
+        function comprobarTelefono() {
+            return marcarError(telefono, validarTelefono(telefono.value), document.getElementById("errorTelefono"));
+        }
+        function comprobarIban() {
+            return marcarError(telefono, validarIban(iban.value), document.getElementById("errorIban"));
+        }
+        function comprobarDireccionCompleta() {
+            return marcarError(direccionCompleta, validarLongitud(direccionCompleta.value, 8, 80), document.getElementById("errorDireccionCompleta"));
+        }
+        function comprobarCodigoPostal() {
+            return marcarError(codigoPostal, validarCodigoPostal(codigoPostal.value), document.getElementById("errorCP"));
+        }
+        function comprobarMatricula() {
+            return marcarError(matricula, validarMatricula(matricula.value), document.getElementById("errorMatricula"));
+        }
+        function comprobarKilometros() {
+            return marcarError(matricula, validarKilometros(kilometros.value), document.getElementById("errorKilometros"));
+        }
+        function comprobarUrgencia() {
+            
+        }
+
+
+        // resaltado visual al entrar/salir
+        const camposConFoco = [nombre, direccionCompleta, telefono, codigoPostal, email, numDocumento, iban, matricula, kilometros];
+        camposConFoco.forEach((campos) => {
+            campos.addEventListener("focus", () => campos.classList.add("foco"));
+            campos.addEventListener("blur", () => campos.classList.remove("foco"));
+        });
+        nombre.addEventListener("blur", comprobarNombre);
+        apellidos.addEventListener("blur", comprobarApellidos);
+        numDocumento.addEventListener("blur", comprobarDocumento);
+        email.addEventListener("blur", comprobarEmail);
+        telefono.addEventListener("blur", comprobarTelefono);
+        iban.addEventListener("blur", comprobarIban);
+        direccionCompleta.addEventListener("blur", comprobarDireccionCompleta);
+        codigoPostal.addEventListener("blur", comprobarCodigoPostal);
+        matricula.addEventListener("blur", comprobarMatricula);
+        kilometros.addEventListener("blur", comprobarKilometros);
+
+        document.getElementById("formulario").addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const resultados = [
+                comprobarNombre(),
+                comprobarApellidos(),
+                comprobarDocumento(),
+                comprobarEmail(),
+                comprobarTelefono(),
+                comprobarIban(),
+                comprobarDireccionCompleta(),
+                comprobarCodigoPostal(),
+                comprobarMatricula(),
+                comprobarKilometros(),
+                comprobarUrgencia()
+            ];
+            const formularioValido = resultados.every((resultado) => resultado);
+
+        });
+    </script>
+</body>
+</html>
