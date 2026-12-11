@@ -1,0 +1,20 @@
+<section>
+  <h2>Contador</h2>
+  <p class="valor">{{ contador() }}</p>
+
+  <!-- Enlace de eventos: (evento)="sentencia" -->
+  <button (click)="sumar(-5)">-5</button>
+  <button (click)="decrementar()">−1</button>
+  <button (click)="reiniciar()">Reiniciar</button>
+  <button (click)="incrementar()">+1</button>
+  <button (click)="sumar(5)">+5</button>
+
+  <p>El doble es {{ doble() }} y el número es {{ esPar() ? 'par' : 'impar' }}.</p>
+</section>
+
+<section>
+  <h2>Saludo</h2>
+  <!-- #campo es una variable de plantilla que apunta al <input> -->
+  <input #campo placeholder="Escribe tu nombre" (input)="nombre.set(campo.value)" />
+  <p>Hola, {{ nombre() || 'desconocido' }} 👋</p>
+</section>
